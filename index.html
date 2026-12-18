@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Birthday Edition • Vol 22 — Chinmay</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,700&family=Courier+Prime:wght@400;700&family=DM+Sans:wght@400;500;700&family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,500;1,700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Cinematic B-Roll Motion Graphics Layer -->
+  <canvas id="brollCanvas" class="broll-canvas" aria-hidden="true"></canvas>
+  <div class="film-vignette" aria-hidden="true"></div>
+  <div class="paper-grain" aria-hidden="true"></div>
+  <canvas id="confettiCanvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- ==================== A4 LUXURY MAGAZINE FLIPBOOK VIEWER ==================== -->
+  <section id="viewerStage" class="viewer-stage" aria-label="The Birthday Edition Flipbook">
+    <header class="viewer-topbar">
+      <div class="brand-pill">
+        <span class="rec-dot"></span>
+        <span id="viewerTitle">The Birthday Edition • Vol 22</span>
+        <span class="a4-badge">A4 EDITION</span>
+      </div>
+
+      <div class="topbar-actions">
+        <button type="button" class="tool-btn" id="musicToggleBtn" title="Play or pause background music box">
+          <span class="btn-icon" aria-hidden="true">🎵</span>
+          <span class="btn-label" id="musicToggleLabel">Play Music</span>
+        </button>
+        <button type="button" class="tool-btn" id="gridOverviewBtn" title="View all 10 A4 pages">
+          <span class="btn-icon" aria-hidden="true">⊞</span>
+          <span class="btn-label">All Pages</span>
+        </button>
+        <button type="button" class="tool-btn" id="fullscreenBtn" title="Toggle cinema fullscreen">
+          <span class="btn-icon" aria-hidden="true">⛶</span>
+          <span class="btn-label" id="fullscreenLabel">Fullscreen</span>
+        </button>
+        <button type="button" class="tool-btn accent" id="openCustomizerBtn" title="Personalize text and upload photos">
+          <span class="btn-icon" aria-hidden="true">✎</span>
+          <span class="btn-label">Customize</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="flipbook-arena" id="flipbookArena">
+      <button type="button" class="nav-arrow prev" id="prevSpreadBtn" aria-label="Previous page">
+        ‹
+      </button>
+
+      <div class="book-stage" id="bookStage">
+        <!-- Dynamically rendered A4 Flipbook + 3D Flipping Sheet -->
+      </div>
+
+      <button type="button" class="nav-arrow next" id="nextSpreadBtn" aria-label="Next page">
+        ›
+      </button>
+    </div>
+
+    <footer class="viewer-bottombar" id="viewerBottombar">
+      <div class="page-dots" id="pageDots" aria-label="Page navigation"></div>
+      <span class="page-counter" id="pageCounter">Page 1 of 10</span>
+    </footer>
+  </section>
+
+  <!-- ==================== PAGES OVERVIEW MODAL ==================== -->
+  <div id="gridModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="gridModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="gridModalTitle">The Birthday Edition — 10 A4 Pages</h2>
+        <button type="button" class="close-btn" id="closeGridBtn" aria-label="Close pages overview">✕</button>
+      </div>
+      <div class="grid-thumbnails" id="gridThumbnails"></div>
+    </div>
+  </div>
+
+  <!-- ==================== LIVE CUSTOMIZE STUDIO DRAWER ==================== -->
+  <aside id="customizerDrawer" class="customizer-drawer hidden" aria-label="Personalize your birthday magazine">
+    <div class="drawer-header">
+      <div>
+        <h2>Customize Magazine</h2>
+        <p>A4 Beige &amp; Crimson Edition • Saves automatically</p>
+      </div>
+      <button type="button" class="close-btn" id="closeCustomizerBtn" aria-label="Close customizer">✕</button>
+    </div>
+
+    <div class="drawer-body" id="customizerBody">
+      <div class="form-section">
+        <h3>Page 1 — Cover</h3>
+        <label>
+          <span>Edition Title</span>
+          <input type="text" data-field="editionTitle" placeholder="The Birthday Edition" />
+        </label>
+        <div class="two-col">
+          <label>
+            <span>Volume Label</span>
+            <input type="text" data-field="volumeLabel" placeholder="Vol 22" />
+          </label>
+          <label>
+            <span>Featuring Name</span>
+            <input type="text" data-field="featuringName" placeholder="CHINMAY" />
+          </label>
+        </div>
+        <label>
+          <span>Small Subtitle</span>
+          <input type="text" data-field="coverSubtitle" placeholder="The issue I'd love to read forever" />
+        </label>
+      </div>
+
+      <div class="form-section">
+        <h3>Page 2 — Editor's Note &amp; Polaroid</h3>
+        <label>
+          <span>Polaroid Caption</span>
+          <input type="text" data-field="page2PolaroidCaption" placeholder="my favourite human ♥" />
+        </label>
+        <label>
+          <span>Editor's Note Text</span>
+          <textarea rows="5" data-field="editorsNote"></textarea>
+        </label>
+      </div>
+
+      <div class="form-section">
+        <h3>Page 3 — Shades of Chinmay (Childhood + Traits)</h3>
+        <label>
+          <span>Heading</span>
+          <input type="text" data-field="shadesHeading" placeholder="SHADES OF CHINMAY" />
+        </label>
+        <label>
+          <span>6 Trait Callouts (one per line)</span>
+          <textarea rows="5" id="shadesTraitsTextarea"></textarea>
+        </label>
+      </div>
+
+      <div class="form-section">
+        <h3>Pages 4 &amp; 5 — Photo Collage</h3>
+        <div class="two-col">
+          <label>
+            <span>Left Block Headline</span>
+            <input type="text" data-field="collageLeftWord" placeholder="YOU & ME" />
+          </label>
+          <label>
+            <span>Right Block Headline</span>
+            <input type="text" data-field="collageRightWord" placeholder="MINE. YOURS. FOREVER." />
+          </label>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <h3>Pages 6 &amp; 7 — 10 Things I Love</h3>
+        <label>
+          <span>One reason per line (10 lines)</span>
+          <textarea rows="6" id="reasonsTextarea"></textarea>
+        </label>
+      </div>
+
+      <div class="form-section">
+        <h3>Pages 8 &amp; 9 — Draft Preview (Decide Later)</h3>
+        <label>
+          <span>Envelope 1 — Open for a wish</span>
+          <textarea rows="2" data-field="noteWish"></textarea>
+        </label>
+        <label>
+          <span>Envelope 2 — Open for a reminder</span>
+          <textarea rows="2" data-field="noteReminder"></textarea>
+        </label>
+        <label>
+          <span>Envelope 3 — Open for a promise</span>
+          <textarea rows="2" data-field="notePromise"></textarea>
+        </label>
+        <label>
+          <span>Page 9 Heading</span>
+          <input type="text" data-field="thingsLovesHeading" placeholder="Things that Chinmay loves" />
+        </label>
+        <label>
+          <span>4 Captions (comma-separated)</span>
+          <input type="text" id="thingsCaptionsInput" />
+        </label>
+        <label>
+          <span>Page 9 Footer Line</span>
+          <input type="text" data-field="thingsLovesFooter" />
+        </label>
+      </div>
+
+      <div class="form-section">
+        <h3>Page 10 — December Calendar</h3>
+        <div class="three-col">
+          <label>
+            <span>Month</span>
+            <input type="text" data-field="birthMonth" placeholder="DECEMBER" />
+          </label>
+          <label>
+            <span>Year</span>
+            <input type="text" data-field="birthYear" placeholder="2026" />
+          </label>
+          <label>
+            <span>Heart Day</span>
+            <input type="number" data-field="birthDay" min="1" max="31" placeholder="21" />
+          </label>
+        </div>
+        <label>
+          <span>Closing Calendar Wish</span>
+          <textarea rows="2" data-field="calendarWish"></textarea>
+        </label>
+      </div>
+
+      <div class="form-section">
+        <h3>Upload Photos &amp; Music</h3>
+        <label>
+          <span>Background Song (MP3/WAV, optional)</span>
+          <input type="file" id="audioUploadInput" accept="audio/*" />
+        </label>
+        <div class="photo-upload-grid" id="photoUploadGrid"></div>
+      </div>
+    </div>
+
+    <div class="drawer-footer">
+      <button type="button" class="mini-btn" id="exportConfigBtn">⬇ Export JSON</button>
+      <label class="mini-btn file-label">
+        ⬆ Import JSON
+        <input type="file" id="importConfigInput" accept="application/json" hidden />
+      </label>
+      <button type="button" class="mini-btn danger" id="resetConfigBtn">↺ Reset</button>
+    </div>
+  </aside>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
