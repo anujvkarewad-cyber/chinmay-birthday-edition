@@ -4,12 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>The Birthday Edition • Vol 22 — Chinmay</title>
+  <link rel="icon" href="data:," />
+  <link rel="preload" as="image" href="media/cover-hero.jpg" fetchpriority="high" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,700&family=Courier+Prime:wght@400;700&family=DM+Sans:wght@400;500;700&family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,500;1,700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,700&family=Courier+Prime:wght@400;700&family=DM+Sans:wght@400;500;700&family=Dancing+Script:wght@500;600;700&family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,500;1,700&display=swap"
     rel="stylesheet"
   />
+  <script defer src="https://cdn.jsdelivr.net/npm/@twemoji/api@15.1.0/dist/twemoji.min.js" crossorigin="anonymous"></script>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -67,6 +70,22 @@
       <span class="page-counter" id="pageCounter">Page 1 of 10</span>
     </footer>
   </section>
+
+  <!-- ==================== PAGE 8 POP-UP HANDWRITTEN NOTE MODAL ==================== -->
+  <div id="notePopupModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="notePopupTitle">
+    <div class="note-popup-card">
+      <button type="button" class="close-btn note-popup-close" id="closeNotePopupBtn" aria-label="Close note">✕</button>
+      <div class="note-popup-seal" id="notePopupSeal" aria-hidden="true"></div>
+      <div class="note-popup-kicker" id="notePopupKicker">FOR CHINMAY</div>
+      <h2 class="note-popup-title" id="notePopupTitle">A Birthday Wish</h2>
+      <div class="note-popup-body-wrap" id="notePopupBodyWrap" title="Click to finish writing immediately">
+        <p class="note-popup-text" id="notePopupText"></p>
+      </div>
+      <div class="note-popup-footer">
+        <button type="button" class="mini-btn note-skip-btn" id="skipNoteWriteBtn">Show Full Note</button>
+      </div>
+    </div>
+  </div>
 
   <!-- ==================== PAGES OVERVIEW MODAL ==================== -->
   <div id="gridModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="gridModalTitle">
