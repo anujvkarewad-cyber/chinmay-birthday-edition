@@ -158,95 +158,21 @@ function getPagesData() {
       // SHEET 0: Page 1 (Front) & Page 2 (Back)
       front: `
         <div class="page cover-page js-cover-flip" title="Click or drag corner to flip open">
-          <img class="cover-hero-img ken-burns" src="${esc(p.coverHero)}" alt="Cover portrait" />
-          <div class="cover-scrim"></div>
+          <img class="cover-hero-img" src="${esc(p.coverHero)}" alt="Birthday Magazine — Featuring Chinmay" />
           <div class="cover-gloss"></div>
-          <div class="cover-frame-rule"></div>
-          <div class="cover-overlay">
-            <div class="cover-top-meta">
-              <div class="cover-kicker-row">
-                <span class="cover-edition">${esc(config.editionTitle)}</span>
-                <span class="cover-vol">${esc(config.volumeLabel)}</span>
-              </div>
-              <p class="cover-subtitle">${esc(config.coverSubtitle)}</p>
-            </div>
-            <div class="cover-bottom-meta">
-              <div>
-                <span class="featuring-label">Featuring</span>
-                <span class="featuring-name">${esc(config.featuringName)}</span>
-              </div>
-              <span class="cover-turn-hint">Flip Open →</span>
-            </div>
-          </div>
           <div class="corner-zone next-corner js-next-corner" title="Flip page"><div class="corner-peel"></div></div>
         </div>`,
       back: `
-        <div class="page bg-beige">
-          <span class="page-folio left">02</span>
-          <div class="p2-stage">
-            <div class="p2-polaroid">
-              <div class="washi-minimal"></div>
-              <img src="${esc(p.page2Polaroid)}" alt="Our Polaroid" />
-              <div class="p2-polaroid-cap">${esc(config.page2PolaroidCaption)}</div>
-            </div>
-
-            <div class="p2-torn-wrapper">
-              <div class="p2-binder-clip" aria-hidden="true">${BINDER_CLIP_DARK_SVG}</div>
-              <div class="p2-gold-star" aria-hidden="true">${GOLD_STAR_SVG}</div>
-              <div class="p2-mini-envelope" aria-hidden="true">${MINI_HEART_ENVELOPE_SVG}</div>
-              <div class="p2-swirl-star" aria-hidden="true">${SWIRL_STAR_SVG}</div>
-
-              <div class="p2-torn-paper">
-                <h2 class="p2-note-heading">Editor's Note</h2>
-                <p class="p2-note-body">${esc(config.editorsNote)}</p>
-                <div class="p2-cassette-bottom" aria-hidden="true">${CASSETTE_MINIMAL_SVG}</div>
-              </div>
-            </div>
-          </div>
+        <div class="page full-artwork-page bg-beige">
+          <img class="full-artwork-img" src="${esc(p.page2Art)}" alt="Editor's Note & My Forever" />
           <div class="corner-zone prev-corner js-prev-corner" title="Previous page"><div class="corner-peel"></div></div>
         </div>`,
     },
     {
       // SHEET 1: Page 3 (Front) & Page 4 (Back)
       front: `
-        <div class="page bg-shades-dark">
-          <span class="page-folio right" style="color:var(--cream);">03</span>
-          <div class="shades-stage">
-            <h2 class="shades-title">
-              <span>${esc(smallLine)}</span>
-              ${esc(bigName)}
-            </h2>
-            <div class="shades-board">
-              <div class="shades-col left">
-                ${leftTraits
-                  .map(
-                    (t) => `
-                  <div class="trait-callout">
-                    <span class="trait-label">${esc(t)}</span>
-                    ${HAND_ARROW_LEFT}
-                  </div>`
-                  )
-                  .join('')}
-              </div>
-              <div class="shades-center-photo">
-                <span class="shades-sparkle sp1">✦</span>
-                <span class="shades-sparkle sp2">✧</span>
-                <span class="shades-sparkle sp3">✦</span>
-                <img class="ken-burns" src="${esc(p.page3Childhood)}" alt="Childhood photo of Chinmay" />
-              </div>
-              <div class="shades-col right">
-                ${rightTraits
-                  .map(
-                    (t) => `
-                  <div class="trait-callout">
-                    <span class="trait-label">${esc(t)}</span>
-                    ${HAND_ARROW_RIGHT}
-                  </div>`
-                  )
-                  .join('')}
-              </div>
-            </div>
-          </div>
+        <div class="page full-artwork-page bg-shades-dark">
+          <img class="full-artwork-img" src="${esc(p.page3Art)}" alt="Shades of Chinmay" />
           <div class="corner-zone next-corner js-next-corner" title="Next page"><div class="corner-peel"></div></div>
         </div>`,
       back: `
