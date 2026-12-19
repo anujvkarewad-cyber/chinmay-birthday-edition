@@ -1167,6 +1167,129 @@ body {
   color: var(--ink-muted);
 }
 
+.wax-opened-badge {
+  display: inline-block;
+  margin-left: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  color: var(--crimson);
+  text-transform: uppercase;
+}
+
+/* ==================== PAGE 8 LETTER POP-UP WITH WRITING ANIMATION ==================== */
+.note-popup-card {
+  position: relative;
+  width: min(540px, 92vw);
+  max-height: 84vh;
+  overflow-y: auto;
+  background:
+    radial-gradient(circle at 18% 15%, rgba(255, 255, 255, 0.72), transparent 55%),
+    linear-gradient(168deg, #fdf9f2 0%, #f5ebd9 100%);
+  border: 1px solid #dccab0;
+  border-radius: 10px;
+  padding: 28px 28px 22px;
+  box-shadow:
+    0 34px 80px rgba(10, 2, 3, 0.68),
+    inset 0 0 0 6px rgba(123, 20, 25, 0.06);
+  text-align: center;
+  animation: popupUnfold 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes popupUnfold {
+  0% { opacity: 0; transform: translateY(18px) scale(0.94); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.note-popup-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+}
+
+.note-popup-seal {
+  width: 44px;
+  height: 44px;
+  margin: 0 auto 6px;
+  filter: drop-shadow(0 4px 10px rgba(123, 20, 25, 0.28));
+}
+
+.note-popup-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.22em;
+  color: var(--ink-muted);
+  margin-bottom: 4px;
+}
+
+.note-popup-title {
+  margin: 0 0 14px;
+  font-family: 'Great Vibes', var(--font-script);
+  font-weight: 400;
+  font-size: clamp(2rem, 4vw, 2.65rem);
+  color: var(--crimson);
+  line-height: 1.05;
+}
+
+.note-popup-body-wrap {
+  padding: 14px 12px;
+  border-top: 1px solid rgba(123, 20, 25, 0.14);
+  border-bottom: 1px solid rgba(123, 20, 25, 0.14);
+  min-height: 130px;
+  cursor: pointer;
+}
+
+.note-popup-text {
+  margin: 0;
+  font-family: 'Dancing Script', var(--font-script);
+  font-weight: 600;
+  font-size: clamp(1.22rem, 2.1vw, 1.48rem);
+  line-height: 1.56;
+  color: #2b1f1c;
+  white-space: pre-line;
+  text-align: center;
+}
+
+.note-popup-text img.emoji,
+.wa-emoji {
+  width: 1.15em;
+  height: 1.15em;
+  vertical-align: -0.2em;
+  margin: 0 0.06em;
+  display: inline-block;
+}
+
+.writing-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1.05em;
+  background: var(--crimson);
+  margin-left: 3px;
+  vertical-align: -0.15em;
+  animation: blinkPen 0.75s infinite;
+}
+
+@keyframes blinkPen {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+.note-popup-footer {
+  margin-top: 14px;
+  display: flex;
+  justify-content: center;
+}
+
+.note-skip-btn {
+  background: var(--crimson);
+  color: var(--cream);
+  border-color: var(--crimson);
+}
+
+.note-skip-btn:hover {
+  background: #580b10;
+}
+
 .wax-revealed-note {
   font-family: var(--font-editorial);
   font-size: clamp(0.84rem, 1.12vw, 0.95rem);
