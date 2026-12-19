@@ -51,7 +51,10 @@ class ScrapbookAudio {
     this.onStateChange?.(true);
 
     if (this.customAudio) {
-      this.customAudio.play().catch(() => {});
+      const track = this.customAudio;
+      track.play().catch((error) => {
+        if (this.customAudio === track && error.name !== 'AbortError') this.pause();
+      });
       return;
     }
 
