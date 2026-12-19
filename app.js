@@ -179,18 +179,14 @@ function getPagesData() {
         <div class="page collage-page">
           <span class="page-folio left">04</span>
           <div class="collage-grid-left">
-            <div class="collage-tile"><img class="ken-burns" src="${esc(p.collage1)}" alt="Memory 1" /></div>
-            <div class="collage-tile tile-tall"><img src="${esc(p.collage2)}" alt="Memory 2" /></div>
-            <div class="collage-tile"><img src="${esc(p.collage3)}" alt="Memory 3" /></div>
+            <div class="collage-tile tile-tall"><img src="${esc(p.collage1)}" alt="Beach portrait" style="object-position:50% 42%;" /></div>
+            <div class="collage-tile tile-tall"><img src="${esc(p.collage2)}" alt="Mall selfie" style="object-position:50% 48%;" /></div>
+            <div class="collage-tile"><img src="${esc(p.collage5)}" alt="Close-up smile" style="object-position:50% 26%;" /></div>
             <div class="collage-word-card collage-word-crimson">${esc(config.collageLeftWord)}</div>
-            <div class="collage-tile">
-              <img class="ken-burns" src="${esc(p.collage4)}" alt="B-Roll Drive" />
-              <span class="broll-rec-badge"><i></i>B-ROLL</span>
-            </div>
-            <div class="collage-tile tile-wide"><img src="${esc(p.collage5)}" alt="Memory 5" /></div>
-            <div class="collage-tile"><img src="${esc(p.collage6)}" alt="Memory 6" /></div>
-            <div class="collage-tile tile-wide"><img src="${esc(p.collage7)}" alt="Memory 7" /></div>
-            <div class="collage-tile"><img src="${esc(p.collage8)}" alt="Memory 8" /></div>
+            <div class="collage-tile tile-tall"><img src="${esc(p.collage3)}" alt="Balcony hug" style="object-position:50% 40%;" /></div>
+            <div class="collage-tile"><img src="${esc(p.collage6)}" alt="Poolside together" style="object-position:50% 34%;" /></div>
+            <div class="collage-tile tile-tall"><img src="${esc(p.collage9)}" alt="Hearts selfie" style="object-position:50% 44%;" /></div>
+            <div class="collage-tile"><img src="${esc(p.collage7)}" alt="Balcony laugh" style="object-position:50% 42%;" /></div>
           </div>
           <div class="corner-zone prev-corner js-prev-corner" title="Previous page"><div class="corner-peel"></div></div>
         </div>`,
@@ -201,17 +197,12 @@ function getPagesData() {
         <div class="page collage-page">
           <span class="page-folio right">05</span>
           <div class="collage-grid-right">
-            <div class="collage-tile tile-wide"><img class="ken-burns" src="${esc(p.collage8)}" alt="Memory 8" /></div>
-            <div class="collage-tile tile-tall"><img src="${esc(p.collage9)}" alt="Memory 9" /></div>
-            <div class="collage-tile"><img src="${esc(p.collage10)}" alt="Memory 10" /></div>
+            <div class="collage-tile tile-tall"><img src="${esc(p.collage4)}" alt="Birthday balloons celebration" style="object-position:50% 50%;" /></div>
+            <div class="collage-tile"><img src="${esc(p.collage8)}" alt="Ethnic kurta portrait" style="object-position:50% 22%;" /></div>
+            <div class="collage-tile tile-tall"><img src="${esc(p.collage10)}" alt="That type of day" style="object-position:50% 46%;" /></div>
             <div class="collage-word-card collage-word-beige">${esc(config.collageRightWord)}</div>
-            <div class="collage-tile tile-wide">
-              <img class="ken-burns" src="${esc(p.collage4)}" alt="D-Roll Scene" />
-              <span class="broll-rec-badge"><i></i>24FPS</span>
-            </div>
-            <div class="collage-tile"><img src="${esc(p.collage1)}" alt="Memory 12" /></div>
-            <div class="collage-tile tile-wide"><img src="${esc(p.collage3)}" alt="Memory 13" /></div>
-            <div class="collage-tile"><img src="${esc(p.collage5)}" alt="Memory 14" /></div>
+            <div class="collage-tile tile-tall"><img src="${esc(p.collage11)}" alt="Mirror selfie" style="object-position:50% 48%;" /></div>
+            <div class="collage-tile tile-hero"><img src="${esc(p.collage6)}" alt="Poolside moment" style="object-position:50% 34%;" /></div>
           </div>
           <div class="corner-zone next-corner js-next-corner" title="Next page"><div class="corner-peel"></div></div>
         </div>`,
