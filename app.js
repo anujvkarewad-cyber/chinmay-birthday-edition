@@ -43,6 +43,16 @@ const gridModal = document.getElementById('gridModal');
 const gridThumbnails = document.getElementById('gridThumbnails');
 const closeGridBtn = document.getElementById('closeGridBtn');
 
+const notePopupModal = document.getElementById('notePopupModal');
+const closeNotePopupBtn = document.getElementById('closeNotePopupBtn');
+const notePopupSeal = document.getElementById('notePopupSeal');
+const notePopupTitle = document.getElementById('notePopupTitle');
+const notePopupBodyWrap = document.getElementById('notePopupBodyWrap');
+const notePopupText = document.getElementById('notePopupText');
+const skipNoteWriteBtn = document.getElementById('skipNoteWriteBtn');
+let writeTimer = null;
+let currentFullNoteText = '';
+
 const customizerDrawer = document.getElementById('customizerDrawer');
 const openCustomizerBtn = document.getElementById('openCustomizerBtn');
 const closeCustomizerBtn = document.getElementById('closeCustomizerBtn');
@@ -158,7 +168,7 @@ function getPagesData() {
       // SHEET 0: Page 1 (Front) & Page 2 (Back)
       front: `
         <div class="page cover-page js-cover-flip" title="Click or drag corner to flip open">
-          <img class="cover-hero-img" src="${esc(p.coverHero)}" alt="Birthday Magazine — Featuring Chinmay" />
+          <img class="cover-hero-img" src="${esc(p.coverHero)}" fetchpriority="high" decoding="sync" alt="Birthday Magazine — Featuring Chinmay" />
           <div class="cover-gloss"></div>
           <div class="corner-zone next-corner js-next-corner" title="Flip page"><div class="corner-peel"></div></div>
         </div>`,
@@ -179,14 +189,14 @@ function getPagesData() {
         <div class="page collage-page">
           <span class="page-folio left">04</span>
           <div class="collage-grid-left">
-            <div class="collage-tile tile-tall"><img src="${esc(p.collage1)}" alt="Beach portrait" style="object-position:50% 42%;" /></div>
-            <div class="collage-tile tile-tall"><img src="${esc(p.collage2)}" alt="Mall selfie" style="object-position:50% 48%;" /></div>
-            <div class="collage-tile"><img src="${esc(p.collage5)}" alt="Close-up smile" style="object-position:50% 26%;" /></div>
+            <div class="collage-tile tile-tall"><img data-src="${esc(p.collage1)}" alt="Beach portrait" style="object-position:50% 42%;" /></div>
+            <div class="collage-tile tile-tall"><img data-src="${esc(p.collage2)}" alt="Mall selfie" style="object-position:50% 48%;" /></div>
+            <div class="collage-tile"><img data-src="${esc(p.collage5)}" alt="Close-up smile" style="object-position:50% 26%;" /></div>
             <div class="collage-word-card collage-word-crimson">${esc(config.collageLeftWord)}</div>
-            <div class="collage-tile tile-tall"><img src="${esc(p.collage3)}" alt="Balcony hug" style="object-position:50% 40%;" /></div>
-            <div class="collage-tile"><img src="${esc(p.collage6)}" alt="Poolside together" style="object-position:50% 34%;" /></div>
-            <div class="collage-tile tile-tall"><img src="${esc(p.collage9)}" alt="Hearts selfie" style="object-position:50% 44%;" /></div>
-            <div class="collage-tile"><img src="${esc(p.collage7)}" alt="Balcony laugh" style="object-position:50% 42%;" /></div>
+            <div class="collage-tile tile-tall"><img data-src="${esc(p.collage3)}" alt="Balcony hug" style="object-position:50% 40%;" /></div>
+            <div class="collage-tile"><img data-src="${esc(p.collage6)}" alt="Poolside together" style="object-position:50% 34%;" /></div>
+            <div class="collage-tile tile-tall"><img data-src="${esc(p.collage9)}" alt="Hearts selfie" style="object-position:50% 44%;" /></div>
+            <div class="collage-tile"><img data-src="${esc(p.collage7)}" alt="Balcony laugh" style="object-position:50% 42%;" /></div>
           </div>
           <div class="corner-zone prev-corner js-prev-corner" title="Previous page"><div class="corner-peel"></div></div>
         </div>`,
@@ -197,12 +207,12 @@ function getPagesData() {
         <div class="page collage-page">
           <span class="page-folio right">05</span>
           <div class="collage-grid-right">
-            <div class="collage-tile tile-tall"><img src="${esc(p.collage4)}" alt="Birthday balloons celebration" style="object-position:50% 50%;" /></div>
-            <div class="collage-tile"><img src="${esc(p.collage8)}" alt="Ethnic kurta portrait" style="object-position:50% 22%;" /></div>
-            <div class="collage-tile tile-tall"><img src="${esc(p.collage10)}" alt="That type of day" style="object-position:50% 46%;" /></div>
+            <div class="collage-tile tile-tall"><img data-src="${esc(p.collage4)}" alt="Birthday balloons celebration" style="object-position:50% 50%;" /></div>
+            <div class="collage-tile"><img data-src="${esc(p.collage8)}" alt="Ethnic kurta portrait" style="object-position:50% 22%;" /></div>
+            <div class="collage-tile tile-tall"><img data-src="${esc(p.collage10)}" alt="That type of day" style="object-position:50% 46%;" /></div>
             <div class="collage-word-card collage-word-beige">${esc(config.collageRightWord)}</div>
-            <div class="collage-tile tile-tall"><img src="${esc(p.collage11)}" alt="Mirror selfie" style="object-position:50% 48%;" /></div>
-            <div class="collage-tile tile-hero"><img src="${esc(p.collage6)}" alt="Poolside moment" style="object-position:50% 34%;" /></div>
+            <div class="collage-tile tile-tall"><img data-src="${esc(p.collage11)}" alt="Mirror selfie" style="object-position:50% 48%;" /></div>
+            <div class="collage-tile tile-hero"><img data-src="${esc(p.collage6)}" alt="Poolside moment" style="object-position:50% 34%;" /></div>
           </div>
           <div class="corner-zone next-corner js-next-corner" title="Next page"><div class="corner-peel"></div></div>
         </div>`,
@@ -213,7 +223,7 @@ function getPagesData() {
             <div class="crimson-top-row">
               <div class="taped-polaroid-sm">
                 <div class="washi-minimal"></div>
-                <img src="${esc(p.loveLeftPhoto)}" alt="Candid smile" />
+                <img data-src="${esc(p.loveLeftPhoto)}" alt="Candid smile" />
               </div>
               <h2 class="ten-heading">10 THINGS<br/>I LOVE<br/>ABOUT YOU</h2>
             </div>
@@ -243,7 +253,7 @@ function getPagesData() {
               </div>
               <div class="taped-polaroid-sm" style="transform:rotate(3deg);width:90px;">
                 <div class="washi-minimal"></div>
-                <img src="${esc(p.loveRightPhoto)}" alt="Quiet night" />
+                <img data-src="${esc(p.loveRightPhoto)}" alt="Quiet night" />
               </div>
             </div>
             ${rightReasons
@@ -269,7 +279,7 @@ function getPagesData() {
                 .map((n) => renderEnvelopeHTML(n, unsealedNotes.has(n.key)))
                 .join('')}
             </div>
-            <span class="unseal-caption">CLICK AN ENVELOPE TO UNSEAL • DRAFT PREVIEW</span>
+            <span class="unseal-caption">CLICK AN ENVELOPE TO READ</span>
           </div>
           <div class="corner-zone prev-corner js-prev-corner" title="Previous page"><div class="corner-peel"></div></div>
         </div>`,
@@ -277,23 +287,8 @@ function getPagesData() {
     {
       // SHEET 4: Page 9 (Front) & Page 10 (Back)
       front: `
-        <div class="page bg-beige">
-          <span class="page-folio right">09</span>
-          <div class="things-loves-page">
-            <h2 class="things-heading">${esc(config.thingsLovesHeading)}</h2>
-            <div class="things-grid">
-              ${[1, 2, 3, 4]
-                .map(
-                  (num, idx) => `
-                <div class="thing-polaroid" style="transform:rotate(${idx % 2 === 0 ? '-1.5deg' : '1.5deg'})">
-                  <img src="${esc(p[`lovesItem${num}`])}" alt="${esc(captions[idx] || '')}" />
-                  <div class="thing-caption">${esc(captions[idx] || '')}</div>
-                </div>`
-                )
-                .join('')}
-            </div>
-            <p class="things-footer">${esc(config.thingsLovesFooter)}</p>
-          </div>
+        <div class="page full-artwork-page bg-shades-dark">
+          <img class="full-artwork-img" data-src="${esc(p.page9Art)}" alt="Our Playlist Collage" />
           <div class="corner-zone next-corner js-next-corner" title="Last page"><div class="corner-peel"></div></div>
         </div>`,
       back: `
@@ -332,29 +327,123 @@ function getPagesData() {
     { title: "Pages 2–3 • Editor's Note & Shades of Chinmay", subtitle: 'Torn Note + Childhood Portrait', pageRange: 'Pages 2–3 of 10 • A4' },
     { title: 'Pages 4–5 • Photo Collage', subtitle: `${config.collageLeftWord} & ${config.collageRightWord}`, pageRange: 'Pages 4–5 of 10 • A4' },
     { title: 'Pages 6–7 • 10 Things I Love', subtitle: 'Wine-Crimson Spread & Silver Numerals', pageRange: 'Pages 6–7 of 10 • A4' },
-    { title: 'Pages 8–9 • Draft Preview (Decide Later)', subtitle: 'Wax-Sealed Notes & Things Chinmay Loves', pageRange: 'Pages 8–9 of 10 • A4' },
+    { title: 'Pages 8–9 • Three Notes & Our Playlist', subtitle: 'Pop-up Letters & Soundtrack Collage', pageRange: 'Pages 8–9 of 10 • A4' },
     { title: `Page 10 • ${config.birthMonth} ${config.birthDay}`, subtitle: 'December 21 Heart Calendar', pageRange: 'Page 10 of 10 • A4' },
   ];
 
   return { sheets, viewsMeta };
 }
 
-function renderEnvelopeHTML(n, isOpen) {
+function renderEnvelopeHTML(n, isOpened) {
   return `
-    <button type="button" class="wax-envelope-btn js-wax-note ${isOpen ? 'unsealed' : ''}" data-note-key="${n.key}">
+    <button type="button" class="wax-envelope-btn js-wax-note ${isOpened ? 'unsealed' : ''}" data-note-key="${n.key}">
       <div class="wax-envelope-flap" aria-hidden="true"></div>
-      ${
-        isOpen
-          ? `<div class="wax-revealed-note">
-               <span class="wax-revealed-label">${n.label} ♥ (click to fold)</span>
-               ${esc(n.text)}
-             </div>`
-          : `<div class="wax-flap-line">
-               <div class="wax-seal-wrap">${WAX_HEART_SEAL_SVG}</div>
-               <span class="wax-prompt">${n.prompt}</span>
-             </div>`
-      }
+      <div class="wax-flap-line">
+        <div class="wax-seal-wrap">${WAX_HEART_SEAL_SVG}</div>
+        <span class="wax-prompt">${n.prompt}${isOpened ? ' <span class="wax-opened-badge">• Read again</span>' : ''}</span>
+      </div>
     </button>`;
+}
+
+// ==================== WHATSAPP EMOJIS + HANDWRITING POP-UP ====================
+function parseWhatsAppEmojis(el) {
+  if (window.twemoji && typeof window.twemoji.parse === 'function') {
+    window.twemoji.parse(el, {
+      folder: 'svg',
+      ext: '.svg',
+      base: 'https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/',
+    });
+  }
+}
+
+function splitGraphemes(text) {
+  if (typeof Intl !== 'undefined' && Intl.Segmenter) {
+    const seg = new Intl.Segmenter('en', { granularity: 'grapheme' });
+    return Array.from(seg.segment(text), (s) => s.segment);
+  }
+  return Array.from(text);
+}
+
+function renderPopupText(text, showCursor) {
+  notePopupText.innerHTML = `${esc(text)}${showCursor ? '<span class="writing-cursor" aria-hidden="true"></span>' : ''}`;
+  parseWhatsAppEmojis(notePopupText);
+}
+
+function finishNoteWriting() {
+  if (writeTimer) {
+    clearTimeout(writeTimer);
+    writeTimer = null;
+  }
+  renderPopupText(currentFullNoteText, false);
+  skipNoteWriteBtn.textContent = 'Close Note';
+}
+
+function openNotePopup(key) {
+  const map = {
+    wish: { title: 'A Birthday Wish', text: config.noteWish },
+    reminder: { title: 'A Little Reminder', text: config.noteReminder },
+    promise: { title: 'My Promise', text: config.notePromise },
+  };
+  const note = map[key];
+  if (!note) return;
+
+  if (writeTimer) {
+    clearTimeout(writeTimer);
+    writeTimer = null;
+  }
+
+  notePopupSeal.innerHTML = WAX_HEART_SEAL_SVG;
+  notePopupTitle.textContent = note.title;
+  currentFullNoteText = note.text || '';
+  skipNoteWriteBtn.textContent = 'Show Full Note';
+  notePopupModal.classList.remove('hidden');
+
+  const graphemes = splitGraphemes(currentFullNoteText);
+  let idx = 0;
+
+  const step = () => {
+    if (idx >= graphemes.length) {
+      finishNoteWriting();
+      return;
+    }
+    idx += 1;
+    const partial = graphemes.slice(0, idx).join('');
+    renderPopupText(partial, true);
+
+    const lastChar = graphemes[idx - 1];
+    const delay = /[.!?,~\n]/.test(lastChar) ? 70 : 22;
+    writeTimer = setTimeout(step, delay);
+  };
+
+  renderPopupText('', true);
+  writeTimer = setTimeout(step, 160);
+}
+
+function closeNotePopup() {
+  if (writeTimer) {
+    clearTimeout(writeTimer);
+    writeTimer = null;
+  }
+  notePopupModal.classList.add('hidden');
+}
+
+function hydrateDeferredImages() {
+  const deferred = [...bookStage.querySelectorAll('img[data-src]')];
+  let idx = 0;
+  const loadNext = () => {
+    if (idx >= deferred.length) return;
+    const img = deferred[idx++];
+    if (!img.getAttribute('src') && img.dataset.src) {
+      img.onload = () => setTimeout(loadNext, 30);
+      img.onerror = () => setTimeout(loadNext, 30);
+      img.src = img.dataset.src;
+    } else {
+      loadNext();
+    }
+  };
+  // Load 2 at a time smoothly in background
+  loadNext();
+  loadNext();
 }
 
 // ==================== PERMANENT 5-SHEET BOOK MOUNT & ZERO-REFRESH FLIPS ====================
@@ -409,44 +498,7 @@ function buildBookDOM() {
     })
   );
 
-  bookStage.querySelectorAll('.js-wax-note').forEach((btn) => {
-    btn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const key = btn.dataset.noteKey;
-      const map = {
-        wish: { key: 'wish', prompt: 'Open for a wish', label: 'A Birthday Wish', text: config.noteWish },
-        reminder: { key: 'reminder', prompt: 'Open for a reminder', label: 'A Little Reminder', text: config.noteReminder },
-        promise: { key: 'promise', prompt: 'Open for a promise', label: 'My Promise', text: config.notePromise },
-      };
-      const isOpen = unsealedNotes.has(key);
-      if (isOpen) {
-        unsealedNotes.delete(key);
-      } else {
-        unsealedNotes.add(key);
-        launchConfetti(42);
-      }
-      // Update ONLY this envelope cleanly without touching the book
-      btn.outerHTML = renderEnvelopeHTML(map[key], !isOpen);
-      const freshBtn = bookStage.querySelector(`.js-wax-note[data-note-key="${key}"]`);
-      freshBtn?.addEventListener('click', (ev) => {
-        ev.stopPropagation();
-        const openNow = unsealedNotes.has(key);
-        if (openNow) unsealedNotes.delete(key);
-        else {
-          unsealedNotes.add(key);
-          launchConfetti(42);
-        }
-        // Re-bind via lightweight rebuild of Page 8 note container
-        const stack = freshBtn.parentElement;
-        if (stack) {
-          stack.innerHTML = ['wish', 'reminder', 'promise']
-            .map((k) => renderEnvelopeHTML(map[k], unsealedNotes.has(k)))
-            .join('');
-          hydrateWaxButtons(stack);
-        }
-      });
-    });
-  });
+  hydrateWaxButtons(bookStage.querySelector('.wax-envelopes-stack'));
 
   const backCoverBtn = bookStage.querySelector('.js-back-cover');
   if (backCoverBtn) {
@@ -458,9 +510,17 @@ function buildBookDOM() {
 
   applyBookState(currentViewIdx, null);
   updateNavChrome(viewsMeta);
+
+  // Defer loading heavy inner pages until Cover paints immediately
+  if (document.readyState === 'complete') {
+    setTimeout(hydrateDeferredImages, 80);
+  } else {
+    window.addEventListener('load', () => setTimeout(hydrateDeferredImages, 80), { once: true });
+  }
 }
 
 function hydrateWaxButtons(stackEl) {
+  if (!stackEl) return;
   const map = {
     wish: { key: 'wish', prompt: 'Open for a wish', label: 'A Birthday Wish', text: config.noteWish },
     reminder: { key: 'reminder', prompt: 'Open for a reminder', label: 'A Little Reminder', text: config.noteReminder },
@@ -470,12 +530,11 @@ function hydrateWaxButtons(stackEl) {
     btn.addEventListener('click', (e) => {
       e.stopPropagation();
       const key = btn.dataset.noteKey;
-      if (unsealedNotes.has(key)) {
-        unsealedNotes.delete(key);
-      } else {
+      if (!unsealedNotes.has(key)) {
         unsealedNotes.add(key);
         launchConfetti(42);
       }
+      openNotePopup(key);
       stackEl.innerHTML = ['wish', 'reminder', 'promise']
         .map((k) => renderEnvelopeHTML(map[k], unsealedNotes.has(k)))
         .join('');
@@ -591,6 +650,13 @@ function goToView(targetIdx) {
   const { viewsMeta } = getPagesData();
   const next = Math.max(0, Math.min(targetIdx, viewsMeta.length - 1));
   if (next === currentViewIdx) return;
+
+  // Ensure deferred images on/near target sheet are immediately queued
+  bookStage.querySelectorAll('img[data-src]').forEach((img) => {
+    if (!img.getAttribute('src') && img.dataset.src) {
+      img.src = img.dataset.src;
+    }
+  });
 
   const prev = currentViewIdx;
   currentViewIdx = next;
@@ -764,6 +830,21 @@ function init() {
     if (!thumb) return;
     gridModal.classList.add('hidden');
     goToView(Number(thumb.dataset.idx));
+  });
+
+  closeNotePopupBtn.addEventListener('click', closeNotePopup);
+  notePopupModal.addEventListener('click', (e) => {
+    if (e.target === notePopupModal) closeNotePopup();
+  });
+  notePopupBodyWrap.addEventListener('click', () => {
+    if (writeTimer) finishNoteWriting();
+  });
+  skipNoteWriteBtn.addEventListener('click', () => {
+    if (writeTimer) {
+      finishNoteWriting();
+    } else {
+      closeNotePopup();
+    }
   });
 
   window.addEventListener('keydown', (e) => {
