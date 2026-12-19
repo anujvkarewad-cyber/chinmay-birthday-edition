@@ -212,7 +212,7 @@ function getPagesData() {
             <div class="collage-tile tile-tall"><img data-src="${esc(p.collage10)}" alt="That type of day" style="object-position:50% 46%;" /></div>
             <div class="collage-word-card collage-word-beige">${esc(config.collageRightWord)}</div>
             <div class="collage-tile tile-tall"><img data-src="${esc(p.collage11)}" alt="Mirror selfie" style="object-position:50% 48%;" /></div>
-            <div class="collage-tile tile-hero"><img data-src="${esc(p.collage6)}" alt="Poolside moment" style="object-position:50% 34%;" /></div>
+            <div class="collage-tile tile-hero"><img data-src="${esc(p.collage12)}" alt="Laughing together" style="object-position:50% 42%;" /></div>
           </div>
           <div class="corner-zone next-corner js-next-corner" title="Next page"><div class="corner-peel"></div></div>
         </div>`,
@@ -223,7 +223,7 @@ function getPagesData() {
             <div class="crimson-top-row">
               <div class="taped-polaroid-sm">
                 <div class="washi-minimal"></div>
-                <img data-src="${esc(p.loveLeftPhoto)}" alt="Candid smile" />
+                <img data-src="${esc(p.loveLeftPhoto)}" alt="Candid smile" style="object-position:45% 32%;" />
               </div>
               <h2 class="ten-heading">10 THINGS<br/>I LOVE<br/>ABOUT YOU</h2>
             </div>
@@ -253,7 +253,7 @@ function getPagesData() {
               </div>
               <div class="taped-polaroid-sm" style="transform:rotate(3deg);width:90px;">
                 <div class="washi-minimal"></div>
-                <img data-src="${esc(p.loveRightPhoto)}" alt="Quiet night" />
+                <img data-src="${esc(p.loveRightPhoto)}" alt="Quiet night" style="object-position:50% 44%;" />
               </div>
             </div>
             ${rightReasons
