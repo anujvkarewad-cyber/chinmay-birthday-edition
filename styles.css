@@ -946,6 +946,7 @@ body {
 
 .tile-tall { grid-row: span 2; }
 .tile-wide { grid-column: span 2; }
+.tile-hero { grid-column: span 2; grid-row: span 2; }
 
 .broll-rec-badge {
   position: absolute;
@@ -1075,8 +1076,8 @@ body {
 
 .balloon-text {
   font-family: var(--font-script);
-  font-size: clamp(0.84rem, 1.12vw, 1rem);
-  line-height: 1.18;
+  font-size: clamp(0.76rem, 0.96vw, 0.9rem);
+  line-height: 1.14;
   color: #fff7ed;
 }
 
