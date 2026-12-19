@@ -1,9 +1,10 @@
-const STORAGE_KEY = 'birthday_magazine_chinmay_v5';
+const STORAGE_KEY = 'birthday_magazine_chinmay_v6';
 
 export const PHOTO_SLOT_LABELS = {
   coverHero: 'Page 1 — Magazine Cover Artwork',
   page2Art: 'Page 2 — Editor\'s Note Artwork',
   page3Art: 'Page 3 — Shades of Chinmay Artwork',
+  page9Art: 'Page 9 — Playlist Collage Artwork',
   collage1: 'Pages 4–5 — Collage 1',
   collage2: 'Pages 4–5 — Collage 2',
   collage3: 'Pages 4–5 — Collage 3',
@@ -60,11 +61,11 @@ export const DEFAULT_CONFIG = {
   ],
 
   noteWish:
-    'I wish you a year where every quiet dream you keep to yourself starts coming true—with zero stress and all the peace you deserve.',
+    "Dher saara pyaar aur khushiyan all your way, baby! 🫶🏻💗 May all the dreams you've been working so hard for come true soon. And I wish to be right beside you through every ups & down, cheering for you always. You deserve the entire universe and a little extra love from me, every single day. Love youuu, Gattu! 💗🧿",
   noteReminder:
-    'Whenever life gets loud or overwhelming, remember you never have to carry anything alone. I am always in your corner.',
+    '"Never forget how special you are, how loved you are and how proud I am of you. You\'re doing better than you think,Chinuu. And haan, someone is always crushing on you! Hehe.🥹"\n~You are my favourite human,forever🧿♾️',
   notePromise:
-    'I promise to keep celebrating your smallest wins, teasing you forever, and showing up for you in every season.',
+    "I promise to keep choosing you, annoying you, and loving you through this beautiful life of ours. Aise hi ladte-jhagadte, rote-muskurate, har haal mein humesha saath rahenge. From dreaming together to making every dream come true, we'll work hard, hand in hand, side by side.🫂\n~Always yours, in every lifetime!",
 
   thingsLovesHeading: 'Things that Chinmay loves',
   thingsCaptions: ['GOLDEN HOUR', 'GOOD COFFEE', 'LATE NIGHT DRIVES', 'CANDLELIT NIGHTS'],
@@ -79,6 +80,7 @@ export const DEFAULT_CONFIG = {
     coverHero: 'media/cover-hero.jpg',
     page2Art: 'media/page2-art.jpg',
     page3Art: 'media/page3-art.jpg',
+    page9Art: 'media/page9-art.jpg',
     page2Polaroid: 'media/couple-golden.jpg',
     page3Childhood: 'media/childhood-boy.jpg',
     collage1: 'media/collage-1.jpg',
