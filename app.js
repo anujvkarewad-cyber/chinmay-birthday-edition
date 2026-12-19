@@ -173,7 +173,7 @@ function getPagesData() {
           <div class="corner-zone next-corner js-next-corner" title="Flip page"><div class="corner-peel"></div></div>
         </div>`,
       back: `
-        <div class="page full-artwork-page bg-beige">
+        <div class="page full-artwork-page editor-note-page bg-beige">
           <img class="full-artwork-img" src="${esc(p.page2Art)}" alt="Editor's Note & My Forever" />
           <div class="corner-zone prev-corner js-prev-corner" title="Previous page"><div class="corner-peel"></div></div>
         </div>`,
@@ -323,12 +323,12 @@ function getPagesData() {
   ];
 
   const viewsMeta = [
-    { title: 'Page 1 • Cover', subtitle: `${config.editionTitle} (${config.volumeLabel})`, pageRange: 'Page 1 of 10 • A4' },
-    { title: "Pages 2–3 • Editor's Note & Shades of Chinmay", subtitle: 'Torn Note + Childhood Portrait', pageRange: 'Pages 2–3 of 10 • A4' },
-    { title: 'Pages 4–5 • Photo Collage', subtitle: `${config.collageLeftWord} & ${config.collageRightWord}`, pageRange: 'Pages 4–5 of 10 • A4' },
-    { title: 'Pages 6–7 • 10 Things I Love', subtitle: 'Wine-Crimson Spread & Silver Numerals', pageRange: 'Pages 6–7 of 10 • A4' },
-    { title: 'Pages 8–9 • Three Notes & Our Playlist', subtitle: 'Pop-up Letters & Soundtrack Collage', pageRange: 'Pages 8–9 of 10 • A4' },
-    { title: `Page 10 • ${config.birthMonth} ${config.birthDay}`, subtitle: 'December 21 Heart Calendar', pageRange: 'Page 10 of 10 • A4' },
+    { title: 'Page 1 • Cover', pageRange: 'Page 1 of 10' },
+    { title: "Pages 2–3 • Editor's Note & Shades of Chinmay", pageRange: 'Pages 2–3 of 10' },
+    { title: 'Pages 4–5 • Photo Collage', pageRange: 'Pages 4–5 of 10' },
+    { title: 'Pages 6–7 • 10 Things I Love', pageRange: 'Pages 6–7 of 10' },
+    { title: 'Pages 8–9 • Three Notes & Our Playlist', pageRange: 'Pages 8–9 of 10' },
+    { title: `Page 10 • ${config.birthMonth} ${config.birthDay}`, pageRange: 'Page 10 of 10' },
   ];
 
   return { sheets, viewsMeta };
@@ -626,7 +626,7 @@ function updateNavChrome(viewsMeta) {
   viewerTitle.textContent = `${config.editionTitle} • ${config.volumeLabel}`;
   prevSpreadBtn.disabled = currentViewIdx === 0;
   nextSpreadBtn.disabled = currentViewIdx === viewsMeta.length - 1;
-  pageCounter.textContent = `${active.pageRange} • Drag corner or use ← →`;
+  pageCounter.textContent = active.pageRange;
 
   pageDots.innerHTML = viewsMeta
     .map(
@@ -640,7 +640,6 @@ function updateNavChrome(viewsMeta) {
       (v, idx) =>
         `<button type="button" class="grid-thumb ${idx === currentViewIdx ? 'active' : ''}" data-idx="${idx}">
           <strong>${esc(v.title)}</strong>
-          <span>${esc(v.subtitle)}</span>
         </button>`
     )
     .join('');
