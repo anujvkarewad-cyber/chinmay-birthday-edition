@@ -1,4 +1,4 @@
-const STORAGE_KEY = 'birthday_magazine_chinmay_v7';
+const STORAGE_KEY = 'birthday_magazine_chinmay_v8';
 
 export const PHOTO_SLOT_LABELS = {
   coverHero: 'Page 1 — Magazine Cover Artwork',
