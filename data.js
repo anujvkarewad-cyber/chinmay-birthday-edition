@@ -1,4 +1,4 @@
-const STORAGE_KEY = 'birthday_magazine_chinmay_v6';
+const STORAGE_KEY = 'birthday_magazine_chinmay_v7';
 
 export const PHOTO_SLOT_LABELS = {
   coverHero: 'Page 1 — Magazine Cover Artwork',
@@ -16,6 +16,7 @@ export const PHOTO_SLOT_LABELS = {
   collage9: 'Pages 4–5 — Collage 9',
   collage10: 'Pages 4–5 — Collage 10',
   collage11: 'Pages 4–5 — Collage 11',
+  collage12: 'Pages 4–5 — Collage 12 (Page 5 Hero)',
   loveLeftPhoto: 'Page 6 — 10 Things Left Polaroid',
   loveRightPhoto: 'Page 7 — 10 Things Right Polaroid',
   lovesItem1: 'Page 9 — Things He Loves 1',
@@ -94,8 +95,9 @@ export const DEFAULT_CONFIG = {
     collage9: 'media/collage-9.jpg',
     collage10: 'media/collage-10.jpg',
     collage11: 'media/collage-11.jpg',
-    loveLeftPhoto: 'media/couple-golden.jpg',
-    loveRightPhoto: 'media/dusk-drive.jpg',
+    collage12: 'media/collage-12.jpg',
+    loveLeftPhoto: 'media/love-left.jpg',
+    loveRightPhoto: 'media/love-right.jpg',
     lovesItem1: 'media/cover-hero.jpg',
     lovesItem2: 'media/still-life.jpg',
     lovesItem3: 'media/dusk-drive.jpg',
