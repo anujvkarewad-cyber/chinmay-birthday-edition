@@ -646,6 +646,12 @@ function updateNavChrome(viewsMeta) {
     .join('');
 }
 
+let musicStarted = false;
+
+function startMusicOnOpen(prev, next) {
+  if (!musicStarted && prev === 0 && next > 0) scrapbookAudio.play();
+}
+
 function goToView(targetIdx) {
   const { viewsMeta } = getPagesData();
   const next = Math.max(0, Math.min(targetIdx, viewsMeta.length - 1));
@@ -660,6 +666,7 @@ function goToView(targetIdx) {
 
   const prev = currentViewIdx;
   currentViewIdx = next;
+  startMusicOnOpen(prev, next);
   scrapbookAudio.playPageFlip();
   applyBookState(next, prev);
   updateNavChrome(viewsMeta);
@@ -734,6 +741,7 @@ function initDragToFlip() {
       const target = d.dir === 'forward' ? currentViewIdx + 1 : currentViewIdx - 1;
       const prev = currentViewIdx;
       currentViewIdx = target;
+      startMusicOnOpen(prev, target);
       applyBookState(target, prev);
       updateNavChrome(getPagesData().viewsMeta);
     } else {
@@ -790,11 +798,10 @@ function init() {
   buildBookDOM();
   initDragToFlip();
 
-  if (config.customAudioUrl) {
-    scrapbookAudio.setCustomAudio(config.customAudioUrl);
-  }
+  scrapbookAudio.setCustomAudio(config.customAudioUrl || './media/alfaz.mp3');
 
   scrapbookAudio.onStateChange = (playing) => {
+    if (playing) musicStarted = true;
     musicToggleBtn.classList.toggle('active', playing);
     musicToggleLabel.textContent = playing ? 'Pause Music' : 'Play Music';
   };
