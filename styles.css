@@ -517,6 +517,13 @@ body {
   display: block;
 }
 
+/* Keep the complete printed letter visible and clear of the book spine. */
+.editor-note-page .full-artwork-img {
+  box-sizing: border-box;
+  padding: 0 clamp(8px, 3%, 16px);
+  object-fit: contain;
+}
+
 .cover-gloss {
   position: absolute;
   inset: -20%;
